@@ -1,5 +1,5 @@
-const C='miplan-v9';
-const FILES=['./','index.html','manifest.webmanifest','icons/apple-touch-icon-v2.png','icons/icon-192-v2.png','icons/icon-512-v2.png'];
+const C='miplan-v10';
+const FILES=['./','index.html','manifest.webmanifest','apple-touch-icon-v2.png','icon-192-v2.png','icon-512-v2.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
