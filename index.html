@@ -419,7 +419,8 @@ function scaleForm(k){const d=day(k);const v=x=>x!=null?fmt(x):'';return `<secti
    <button class="btn" id="sfGo">Guardar medición</button></section>`}
 let taskWhen='m';
 const GCAT={form:['Formación','#5E449B'],trab:['Trabajo','#2774BA'],pers:['Personal','#319042'],salud:['Salud','#D81A60'],fin:['Finanzas','#D9A400']};
-const DEFG=[{id:'g1',n:'Aprender D5 Render',ok:false,cat:'form',steps:[]},{id:'g2',n:'Aprender Revit',ok:false,cat:'form',steps:[]}];
+const D5P=["Semana 1 · Configuración, interfaz y atajos (L: preferencias · M: cámara y atajos · X: importar modelos)", "Semana 2 · Materiales (L: biblioteca y ajustes · M: vidrio, agua, metal y propios · X: cocina completa)", "Semana 3 · Luz (L: sol, HDRI y niebla · M: luces e IES · X: día, atardecer y noche)", "Semana 4 · Ambientación e imagen final (L: recursos y scatter · M: cámara y efectos · X: render 4K y presets)", "Semana 5 · Modelos rápidos (L: interior · M: exterior · X: urbano)", "Semana 6 · Animación y recorridos (L: vídeo · M: Panorama y Spatial Tour · X: puntos interactivos y publicar)", "Semana 7 · Cierre (L: recorrido del TFM · M: repaso · X: examen D5 Certified User)"];
+const DEFG=[{id:'g1',n:'Aprender D5 Render',ok:false,cat:'form',due:'2027-02-03',steps:D5P.map((n,i)=>({id:'d5s'+i,n,ok:false}))},{id:'g2',n:'Aprender Revit',ok:false,cat:'form',steps:[]}];
 const goals=()=>cfg().goals||DEFG;
 let gOpen=null,gCat='form';
 const gProg=x=>{const s=x.steps||[];return s.length?s.filter(y=>y.ok).length/s.length:(x.ok?1:0)};
@@ -968,6 +969,7 @@ let lastDay=today();setInterval(()=>{if(today()!==lastDay){lastDay=today();gymDa
 
 /* ---------- PWA ---------- */
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+try{if(!cfg().d5p7){setCfg(cf=>{cf.d5p7=1;if(!cf.goals)return;let g=cf.goals.find(x=>x.id==='g1')||cf.goals.find(x=>/d5/i.test(x.n));const st=D5P.map((n,i)=>({id:'d5s'+i,n,ok:false}));if(!g){cf.goals=cf.goals.concat({id:'g1',n:'Aprender D5 Render',ok:false,cat:'form',due:'2027-02-03',steps:st});return}cf.goals=cf.goals.map(x=>x===g?Object.assign({},x,{steps:(x.steps||[]).concat(st),due:x.due||'2027-02-03'}):x)});render()}}catch(e){}
 if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
 
 }
