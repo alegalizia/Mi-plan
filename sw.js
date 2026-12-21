@@ -1,4 +1,4 @@
-const C='miplan-v14';
+const C='miplan-v15';
 const FILES=['./','index.html','manifest.webmanifest','apple-touch-icon-v4.png','icon-192-v4.png','icon-512-v4.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
