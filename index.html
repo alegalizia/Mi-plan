@@ -205,7 +205,7 @@ const num=v=>{const x=parseFloat(String(v).replace(',','.'));return isNaN(x)?nul
 /* ---------- Rutina ---------- */
 const EX={
 inclM:['Press inclinado (multipower o máquina)',150,2.5],
-planoD:['Press plano con mancuernas',150,2],
+planoD:['Press plano con mancuernas',150,2], planoS:['Press plano sentado en máquina',150,2.5],
 planoM:['Press plano (multipower o máquina)',150,2.5],
 extOH:['Extensión de tríceps sobre la cabeza (polea)',90,2.5],
 milit:['Press militar en máquina',120,2.5],
@@ -250,7 +250,7 @@ oblC:['Abdomen · crunch oblicuo en polea (por lado)',90,2.5],
 roll:['Abdomen · rollout con barra',90,0,'reps']
 };
 const R={
-pushA:{t:'Pecho, tríceps y hombro A',s:'Dos presses y mariposa',c:'var(--acc)',x:[['inclM',3,6,10],['extOH',3,10,15],['milit',3,8,12],['mari',3,10,15],['rompe',3,8,12],['latP',3,12,20],['planoD',3,8,12],['fondos',3,8,12],['pajP',3,12,20]]},
+pushA:{t:'Pecho, tríceps y hombro A',s:'Dos presses y mariposa',c:'var(--acc)',x:[['inclM',3,6,10],['extOH',3,10,15],['milit',3,8,12],['mari',3,10,15],['rompe',3,8,12],['latP',3,12,20],['planoS',3,8,12],['fondos',3,8,12],['pajP',3,12,20]]},
 pullA:{t:'Espalda, bíceps y trapecio A',s:'Dominadas primero · con abdomen',c:'var(--acc)',cardio:1,x:[['domin',3,6,12],['bayes',3,10,15],['pajM',3,12,20],['remoS',3,8,12],['predi',3,8,12],['pullov',3,10,15],['remoU',3,8,12],['mart',3,10,12],['face',3,12,15],['crP',3,10,15],['colg',2,10,15],['lena',2,12,12],['cardio',1,20,25]]},
 legsA:{t:'Pierna A',s:'Cuádriceps · con abdomen',c:'var(--acc)',x:[['sentM',3,6,10],['curlS',3,10,15],['extC',3,12,15],['rdl',3,8,10],['gemP',3,10,15],['bulg',3,8,12],['gemU',2,12,15,1],['roll',3,8,12],['crInv',2,10,15],['flexL',2,12,15]]},
 pushB:{t:'Pecho, tríceps y hombro B',s:'Press plano y dos aperturas',c:'var(--acc)',x:[['planoM',3,6,10],['extOH',3,10,15],['milit',3,8,12],['mari',3,10,15],['rompe',3,8,12],['latP',3,12,20],['cruce',3,12,15],['fondos',3,8,12],['pajP',3,12,20]]},
@@ -321,7 +321,7 @@ function spark(a,c){if(a.length<2)return '';const W=300,H=40,mn=Math.min(...a),m
 
 const GUIA={
 inclM:['Pecho','Pecho alto, hombro delantero y tríceps',['Banco a 30–45°. Escápulas juntas y hacia abajo, pies firmes en el suelo.','Baja la barra o los agarres hasta la parte alta del pecho, con los codos a unos 45–60° del cuerpo.','Empuja hacia arriba sin bloquear del todo los codos.'],'Baja en 2–3 s y toca casi el pecho. No despegues los glúteos del banco.'],
-planoD:['Pecho','Pecho, hombro delantero y tríceps',['Túmbate con una mancuerna en cada muslo y súbelas al pecho al tumbarte.','Escápulas juntas, baja las mancuernas a los lados del pecho, más abajo que en barra, notando el estiramiento.','Empuja hacia arriba juntándolas ligeramente arriba.'],'La ventaja de las mancuernas es bajar más: aprovecha ese recorrido sin rebotar.'],
+planoS:['Pecho','Pecho, hombro delantero y tríceps',['Ajusta el asiento para que los agarres queden a la altura del pecho medio, no de los hombros.','Espalda pegada al respaldo, escápulas juntas y hacia abajo, pies firmes.','Empuja con las dos manos a la vez sin bloquear los codos y vuelve despacio hasta notar el estiramiento en el pecho.'],'Deja que los agarres vuelvan bien atrás: el recorrido completo es lo que más hace crecer.'], planoD:['Pecho','Pecho, hombro delantero y tríceps',['Túmbate con una mancuerna en cada muslo y súbelas al pecho al tumbarte.','Escápulas juntas, baja las mancuernas a los lados del pecho, más abajo que en barra, notando el estiramiento.','Empuja hacia arriba juntándolas ligeramente arriba.'],'La ventaja de las mancuernas es bajar más: aprovecha ese recorrido sin rebotar.'],
 planoM:['Pecho','Pecho, hombro delantero y tríceps',['Banco plano bajo la barra a la altura del pecho medio.','Agarre algo más ancho que los hombros, escápulas juntas, pequeño arco natural.','Baja hasta rozar el pecho y empuja en línea recta.'],'Pon los seguros de la multipower a una altura justo por debajo del pecho.'],
 mari:['Pecho','Pecho',['Ajusta el asiento para que los agarres queden a la altura del pecho.','Con los codos un poco flexionados, abre hasta notar el estiramiento del pecho.','Cierra juntando los brazos delante y aprieta un segundo.'],'El estiramiento es la parte que más hace crecer: no recortes la apertura.'],
 cruce:['Pecho','Pecho alto',['Poleas abajo, siéntate en un banco entre ellas o de pie un paso por delante.','Brazos casi rectos, sube las manos en diagonal hacia arriba y al centro, a la altura de la cara.','Baja controlando hasta que los brazos queden por detrás del cuerpo.'],'Piensa en «abrazar hacia arriba», no en tirar con los hombros.'],
