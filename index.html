@@ -15,10 +15,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-html.rotL body,html.rotR body{position:fixed;top:0;left:0;width:100vh;height:100vw;overflow:hidden;transform-origin:top left;display:flex;flex-direction:column}
-html.rotL main,html.rotR main{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;width:100%;box-sizing:border-box}
-html.rotL body{transform:rotate(-90deg) translateX(-100%)}
-html.rotR body{transform:rotate(90deg) translateY(-100%)}
 html,body,*{touch-action:manipulation}
 input,select,textarea{font-size:16px}
 
@@ -977,11 +973,6 @@ let lastDay=today();setInterval(()=>{if(today()!==lastDay){lastDay=today();gymDa
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 try{if(!cfg().mmkg){Object.keys(S.days).forEach(k=>{const d=S.days[k];if(d.mm!=null&&d.mm<=100&&d.kg!=null){d.mm=Math.round(d.mm*d.kg/10)/10}});setCfg(cf=>{cf.mmkg=1})}}catch(e){}
 try{if(!cfg().d5p7){setCfg(cf=>{cf.d5p7=1;if(!cf.goals)return;let g=cf.goals.find(x=>x.id==='g1')||cf.goals.find(x=>/d5/i.test(x.n));const st=D5P.map((n,i)=>({id:'d5s'+i,n,ok:false}));if(!g){cf.goals=cf.goals.concat({id:'g1',n:'Aprender D5 Render',ok:false,cat:'form',due:'2027-02-03',steps:st});return}cf.goals=cf.goals.map(x=>x===g?Object.assign({},x,{steps:(x.steps||[]).concat(st),due:x.due||'2027-02-03'}):x)});render()}}catch(e){}
-(function(){const sa=()=>(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone;
-function fix(){const r=document.documentElement;r.classList.remove('rotL','rotR');if(!sa()||Math.min(screen.width,screen.height)>600)return;
-let a=(screen.orientation&&typeof screen.orientation.angle==='number')?screen.orientation.angle:(typeof window.orientation==='number'?window.orientation:0);a=((a%360)+360)%360;
-if(window.innerWidth<=window.innerHeight)return;if(a===90)r.classList.add('rotL');else if(a===270)r.classList.add('rotR')}
-window.addEventListener('orientationchange',()=>setTimeout(fix,60));window.addEventListener('resize',fix);if(screen.orientation)screen.orientation.addEventListener&&screen.orientation.addEventListener('change',fix);fix();window.__rotFix=fix})();
 if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
 
 }
