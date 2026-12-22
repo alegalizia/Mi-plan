@@ -160,7 +160,7 @@ details summary::-webkit-details-marker{display:none}
 .stat b{display:block;font-size:26px;font-weight:600}
 .stat span{font-size:12px;color:var(--mute)}
 .ed{display:grid;gap:8px}
-.ed .r{display:grid;grid-template-columns:minmax(0,1fr) 92px 44px;gap:6px}
+.ed .r{display:grid;grid-template-columns:minmax(0,1fr) 92px 44px;gap:6px}.ed .r .fr.x{background:var(--soft);color:var(--acc)}.ed .r .dws{grid-column:1/-1;display:none;grid-template-columns:repeat(7,1fr);gap:4px}.ed .r[data-fr=x] .dws{display:grid}.ed .r .dws button{min-height:34px;font-size:14px;font-weight:600}.ed .r .dws button.on{background:var(--acc);color:#fff}.hg td.c.x span{display:block;width:6px;height:6px;border-radius:3px;background:var(--line);margin:auto}
 .ed .r .fr{color:var(--ink);font-size:14px}.ed .r .fr.w{background:var(--soft);color:var(--pull)}
 .ed .r button{background:var(--card2);border-radius:12px;color:var(--mute);font-size:20px}
 </style>
@@ -286,11 +286,14 @@ const ring=(p,c,s=92,w=10)=>{const r=(s-w)/2,C=2*Math.PI*r,o=C*(1-Math.max(0,Mat
 const hasSets=d=>Object.values(d.s||{}).some(a=>a.some(x=>x&&x.ok));
 const hDone=(k,h)=>{const d=day(k);return !!(d.h&&d.h[h.id])||(h.auto==='gym'&&hasSets(d))||(h.auto==='log'&&hasSets(d))};
 const freq=h=>h.fr||'d';
-const DH=()=>cfg().habits.filter(h=>freq(h)==='d'),WH=()=>cfg().habits.filter(h=>freq(h)==='w');
+const onDay=(h,k)=>freq(h)==='d'||(freq(h)==='x'&&(h.dw||[]).includes(P(k).getDay()));
+const DH=k=>cfg().habits.filter(h=>k?onDay(h,k):(freq(h)==='d'||freq(h)==='x')),WH=()=>cfg().habits.filter(h=>freq(h)==='w');
+const DWN=['D','L','M','X','J','V','S'],DWO=[1,2,3,4,5,6,0];
+const dwTxt=h=>DWO.filter(i=>(h.dw||[]).includes(i)).map(i=>DWN[i]).join(' ');
 const monKey=k=>{const d=P(k);return K(add(d,-((d.getDay()+6)%7)))};
 const wDone=(k,h)=>{const m=P(monKey(k));for(let i=0;i<7;i++){const d=S.days[K(add(m,i))];if(d&&d.h&&d.h[h.id])return true}return false};
-const hAuto=(k,h)=>freq(h)==='d'&&!(day(k).h||{})[h.id]&&hDone(k,h);
-const dayPct=k=>{const H=DH();return H.length?H.filter(h=>hDone(k,h)).length/H.length:0};
+const hAuto=(k,h)=>freq(h)!=='w'&&!(day(k).h||{})[h.id]&&hDone(k,h);
+const dayPct=k=>{const H=DH(k);return H.length?H.filter(h=>hDone(k,h)).length/H.length:0};
 const ICO=[[/levant|despert/,'<circle cx="12" cy="13" r="7"/><path d="M12 9v4l2 2M5 4L3 6M19 4l2 2"/>'],[/cama/,'<path d="M3 18V8M3 14h18v4M21 14a3 3 0 0 0-3-3h-7v3"/><circle cx="7" cy="11" r="1.8"/>'],[/prote/,'<path d="M7 8h10l-1.2 13H8.2z"/><path d="M8 8l1-4h6l1 4M9 13h6"/>'],[/creat|biot|pastill|vitam/,'<rect x="3" y="9" width="18" height="6" rx="3" transform="rotate(-35 12 12)"/><path d="M10.4 9.7l3.3 4.6"/>'],[/entren|gym|gimn/,'<path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/>'],[/toalla/,'<path d="M5 4h14v4H5zM7 8v12h10V8"/><path d="M10 13h4"/>'],[/cepill|dient/,'<path d="M7 3C4 3 3 6 4 9l2 11c.3 1.4 2 1.4 2.3 0l1.2-5h5l1.2 5c.3 1.4 2 1.4 2.3 0l2-11c1-3 0-6-3-6-2 0-3 1-5 1S9 3 7 3z"/>'],[/minox|crema/,'<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>'],[/leer|libro|pági/,'<path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19a2 2 0 0 0 2 2h13"/>'],[/anotar|peso|diario/,'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>'],[/super|compra/,'<circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M3 4h2l2.4 11h11L21 7H6"/>'],[/dinero|cuenta|gasto|ahorr/,'<circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.8-1-5-1.6-5 .8s5 1 5 3.4-4 2.1-5 .8M12 6v2M12 16v2"/>'],[/comida|cocin|tupper/,'<path d="M4 10h16v4a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6z"/><path d="M2 10h20M9 6.5c0-1 1-1 1-2.5M14 6.5c0-1 1-1 1-2.5"/>'],[/orden|casa|cuarto|limpi/,'<path d="M3 11l9-7 9 7v9H3z"/><path d="M9 20v-6h6v6"/>'],[/agua|beber/,'<path d="M7 3h10l-1.5 18h-7z"/><path d="M7.5 9h9"/>'],[/dorm|acost/,'<path d="M20 15A8 8 0 1 1 9 4a6.5 6.5 0 0 0 11 11z"/>'],[/correr|cardio|camin/,'<circle cx="14" cy="4.5" r="1.8"/><path d="M7 21l3-6 3 2 1 4M10 15l1-5 4 2 3 1M11 10l-4 1-2 3"/>']];
 const icon=n=>{const t=n.toLowerCase();const m=ICO.find(x=>x[0].test(t));return m?m[1]:IC.star};
 const IC={scale:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 9a5 5 0 0 1 8 0l-3 3"/>',check:'<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/>',list:'<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',cart:'<circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M3 4h2l2.4 11h11L21 7H6"/>',book:'<path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19a2 2 0 0 0 2 2h13"/>',table:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',prot:'<path d="M15.5 4.5a4.5 4.5 0 0 1 0 6.4l-3.5 3.5-4-4 3.5-3.5a4.5 4.5 0 0 1 4-2.4z"/><path d="M8 10.4l-3.6 3.6a2 2 0 1 0 2.8 2.8l.7-.7.7.7a2 2 0 1 0 2.8-2.8"/>',wheat:'<path d="M12 21V8M12 8c-3 0-4-3-4-5 3 0 4 3 4 5zM12 8c3 0 4-3 4-5-3 0-4 3-4 5zM12 13c-3 0-4-3-4-5M12 13c3 0 4-3 4-5M12 18c-3 0-4-3-4-5M12 18c3 0 4-3 4-5"/>',drop:'<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>',dumb:'<path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/>',run:'<circle cx="14" cy="4.5" r="1.8"/><path d="M7 21l3-6 3 2 1 4M10 15l1-5 4 2 3 1M11 10l-4 1-2 3"/>',abs:'<rect x="7" y="3" width="10" height="18" rx="4"/><path d="M12 3v18M7 9h10M7 15h10"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',shaker:'<path d="M7 8h10l-1.2 13H8.2z"/><path d="M8 8l1-4h6l1 4M9 13h6"/>',pot:'<path d="M4 10h16v4a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6z"/><path d="M2 10h20M9 6.5c0-1 1-1 1-2.5M14 6.5c0-1 1-1 1-2.5"/>',moon:'<path d="M20 15A8 8 0 1 1 9 4a6.5 6.5 0 0 0 11 11z"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',sunrise:'<path d="M17 18a5 5 0 0 0-10 0M12 2v7M4.2 10.2l1.4 1.4M1 18h2M21 18h2M18.4 11.6l1.4-1.4M23 22H1M8 6l4-4 4 4"/>',up:'<path d="M12 19V5M5 12l7-7 7 7"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',pen:'<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',bulb:'<path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/>'};
@@ -385,7 +388,7 @@ function navR(){$('#nav').innerHTML=TABS.map(([id,n,ic])=>`<button data-t="${id}
 /* ---------- Vistas ---------- */
 function vHoy(){
   const k=today(),d=new Date(),rid=WEEK[d.getDay()],r=rid&&R[rid];
-  const H=DH(),WW=WH(),hp=dayPct(k),f=food(k),tg=tgt();
+  const H=DH(k),WW=WH(),hp=dayPct(k),f=food(k),tg=tgt();
   const fp=(Math.min(f.p/tg.p,1)+Math.min(f.c/tg.c,1)+Math.min(f.g/tg.g,1))/3;
   let tot=0,dn=0;if(r){const ra=readapt(k);r.x.forEach(e=>{const n=ra?Math.min(2,e[1]):e[1];tot+=n;dn+=Math.min(n,((day(k).s||{})[e[0]]||[]).filter(x=>x&&x.ok).length)})}
   const gp=r?dn/tot:1;
@@ -723,10 +726,10 @@ function vHab(){
   const pcts=ks.map(k=>k<=tk?dayPct(k):null);
   const mons=[];{let d=P(monKey(ks[0]));while(K(d)<=ks[nd-1]){mons.push(K(d));d=add(d,7)}}
   const mp_=mons.filter(mk=>mk<=tk),tmk=monKey(tk);
-  const done=past.reduce((a,k)=>a+H.filter(h=>hDone(k,h)).length,0)+mp_.reduce((a,mk)=>a+W_.filter(h=>wDone(mk,h)).length,0),poss=past.length*H.length+mp_.length*W_.length;
+  const done=past.reduce((a,k)=>a+DH(k).filter(h=>hDone(k,h)).length,0)+mp_.reduce((a,mk)=>a+W_.filter(h=>wDone(mk,h)).length,0),poss=past.reduce((a,k)=>a+DH(k).length,0)+mp_.length*W_.length;
   const mp=poss?done/poss:0;
   let streak=0;{let d=new Date();if(dayPct(K(d))<.8)d=add(d,-1);while(dayPct(K(d))>=.8&&streak<400){streak++;d=add(d,-1)}}
-  const per=H.map(h=>{const c=past.filter(k=>hDone(k,h)).length;return{h,p:past.length?c/past.length:0}}).concat(W_.map(h=>({h,p:mp_.length?mp_.filter(mk=>wDone(mk,h)).length/mp_.length:0}))).sort((a,b)=>b.p-a.p);
+  const per=H.map(h=>{const pk=past.filter(k=>onDay(h,k));const c=pk.filter(k=>hDone(k,h)).length;return{h,p:pk.length?c/pk.length:0}}).concat(W_.map(h=>({h,p:mp_.length?mp_.filter(mk=>wDone(mk,h)).length/mp_.length:0}))).sort((a,b)=>b.p-a.p);
   const wks=[];for(let i=0;i<nd;i+=7){const sl=past.filter(k=>{const dd=P(k).getDate();return dd>i&&dd<=i+7});wks.push(sl.length?sl.reduce((a,k)=>a+dayPct(k),0)/sl.length:null)}
   const col=p=>p>=.8?'var(--ok)':p>=.5?'var(--g)':'var(--push)';
   return `
@@ -741,7 +744,7 @@ function vHab(){
   <div class="sec"><h3>${ih('grid')}Cuadrícula del mes</h3><button class="tag" id="edH" style="min-height:34px">＋ Añadir o quitar</button></div>
   <div class="hg" id="hg"><table>
    <thead><tr><th class="nm">Hábito</th>${ks.map(k=>{const d=P(k);return `<th class="${k===tk?'t':''}">${'DLMXJVS'[d.getDay()]}<br>${d.getDate()}</th>`}).join('')}</tr></thead>
-   <tbody>${H.map(h=>`<tr><td class="nm"><span style="display:flex;gap:6px;align-items:center"><svg class="hi" viewBox="0 0 24 24" style="width:16px;height:16px">${icon(h.n)}</svg>${esc(h.n)}</span></td>${ks.map(k=>{const on=hDone(k,h),au=on&&hAuto(k,h);return `<td class="c ${k>tk?'f':''} ${k===tk?'t':''}"><button data-h="${esc(h.id)}" data-k="${k}" class="${on?(au?'on au':'on'):''}" aria-label="${esc(h.n)} ${k}"></button></td>`}).join('')}</tr>`).join('')}</tbody>
+   <tbody>${H.map(h=>`<tr><td class="nm"><span style="display:flex;gap:6px;align-items:center"><svg class="hi" viewBox="0 0 24 24" style="width:16px;height:16px">${icon(h.n)}</svg>${esc(h.n)}${freq(h)==='x'?`<span class="mute" style="font-size:11px;white-space:nowrap">${dwTxt(h)}</span>`:''}</span></td>${ks.map(k=>{if(!onDay(h,k))return `<td class="c x ${k===tk?'t':''}"><span></span></td>`;const on=hDone(k,h),au=on&&hAuto(k,h);return `<td class="c ${k>tk?'f':''} ${k===tk?'t':''}"><button data-h="${esc(h.id)}" data-k="${k}" class="${on?(au?'on au':'on'):''}" aria-label="${esc(h.n)} ${k}"></button></td>`}).join('')}</tr>`).join('')}</tbody>
    <tfoot><tr><td class="nm mute">% diario</td>${pcts.map(p=>`<td>${p==null?'':`<div class="bar" style="height:${Math.max(3,p*44)}px;background:${col(p)}"></div>`}</td>`).join('')}</tr></tfoot>
   </table></div>
   <div class="sm mute" style="margin-top:-6px">Verde oscuro: marcado solo al registrar un entreno.</div>
@@ -823,11 +826,13 @@ function sheetSettings(){
   <span class="sm mute" id="bkM"></span>
   <button class="btn g" id="shX">Cerrar</button>`);
 }
+const FRL={d:'Diario',w:'Semanal',x:'Días'};
+const dwRow=dw=>`<div class="dws">${DWO.map(i=>`<button data-dwb="${i}" class="${(dw||[]).includes(i)?'on':''}">${DWN[i]}</button>`).join('')}</div>`;
 function sheetHabits(){
   const H=cfg().habits;
   openSheet(`<h3 style="font-size:22px">Editar hábitos</h3>
-  <div class="ed" id="edL">${H.map(h=>`<div class="r" data-id="${esc(h.id)}" data-fr="${freq(h)}"><input value="${esc(h.n)}" aria-label="Nombre del hábito"><button class="fr ${freq(h)}" data-frt>${freq(h)==='w'?'Semanal':'Diario'}</button><button data-del aria-label="Borrar">×</button></div>`).join('')}</div>
-  <div class="sm mute">Toca Diario o Semanal para cambiar cada hábito.</div>
+  <div class="ed" id="edL">${H.map(h=>`<div class="r" data-id="${esc(h.id)}" data-fr="${freq(h)}" data-dw="${(h.dw||[]).join(',')}"><input value="${esc(h.n)}" aria-label="Nombre del hábito"><button class="fr ${freq(h)}" data-frt>${FRL[freq(h)]}</button><button data-del aria-label="Borrar">×</button>${dwRow(h.dw)}</div>`).join('')}</div>
+  <div class="sm mute">Toca Diario, Semanal o Días para cambiar cada hábito. En Días, elige qué días de la semana aparece.</div>
   <div class="row2"><input id="nwH" placeholder="Nuevo hábito"><button class="btn g" id="adH">Añadir</button></div>
   <button class="btn" id="svH">Guardar hábitos</button><button class="btn g" id="shX">Cancelar</button>`);
 }
@@ -973,9 +978,10 @@ $('#shi').addEventListener('click',async e=>{
   if(t.id==='bkC'){S.bk=Date.now();cache();try{await navigator.clipboard.writeText(JSON.stringify(S));$('#bkM').textContent='Copiado. Pégalo en una nota para guardarlo.'}catch(err){$('#bkT').value=JSON.stringify(S);$('#bkM').textContent='Selecciona y copia el texto de arriba.'}}
   if(t.id==='bkR'){try{const o=JSON.parse($('#bkT').value);if(!o||typeof o.days!=='object')throw 0;Object.assign(S.days,o.days);if(o.cfg)S.cfg=o.cfg;Object.keys(o.days).forEach(save);if(o.cfg)save('cfg');$('#bkM').textContent='Copia restaurada.';render()}catch(err){$('#bkM').textContent='Ese texto no es una copia válida.'}}
   if(t.closest('[data-del]')){t.closest('.r').remove()}
-  if(t.closest('[data-frt]')){const b=t.closest('[data-frt]'),r=b.closest('.r'),w=r.dataset.fr!=='w';r.dataset.fr=w?'w':'d';b.textContent=w?'Semanal':'Diario';b.className='fr '+(w?'w':'d')}
-  if(t.id==='adH'){const v=$('#nwH').value.trim();if(!v)return;const r=document.createElement('div');r.className='r';r.dataset.id='h'+Date.now();r.dataset.fr='d';r.innerHTML='<input aria-label="Nombre del hábito"><button class="fr d" data-frt>Diario</button><button data-del aria-label="Borrar">×</button>';r.querySelector('input').value=v;$('#edL').appendChild(r);$('#nwH').value=''}
-  if(t.id==='svH'){const old=cfg().habits;const list=[...$('#edL').querySelectorAll('.r')].map(r=>{const o=old.find(h=>h.id===r.dataset.id);return{id:r.dataset.id,n:r.querySelector('input').value.trim()||'Hábito',auto:o?o.auto:'',fr:r.dataset.fr||'d'}});setCfg(c=>{c.habits=list});closeSheet();render()}
+  if(t.closest('[data-frt]')){const b=t.closest('[data-frt]'),r=b.closest('.r'),nx={d:'w',w:'x',x:'d'}[r.dataset.fr||'d'];r.dataset.fr=nx;b.textContent=FRL[nx];b.className='fr '+nx;if(nx==='x'&&!r.dataset.dw){r.dataset.dw='1,2,3,4,5';r.querySelectorAll('[data-dwb]').forEach(x=>x.classList.toggle('on',[1,2,3,4,5].includes(+x.dataset.dwb)))}}
+  if(t.closest('[data-dwb]')){const b=t.closest('[data-dwb]'),r=b.closest('.r');b.classList.toggle('on');r.dataset.dw=[...r.querySelectorAll('[data-dwb].on')].map(x=>x.dataset.dwb).join(',')}
+  if(t.id==='adH'){const v=$('#nwH').value.trim();if(!v)return;const r=document.createElement('div');r.className='r';r.dataset.id='h'+Date.now();r.dataset.fr='d';r.innerHTML='<input aria-label="Nombre del hábito"><button class="fr d" data-frt>Diario</button><button data-del aria-label="Borrar">×</button>'+dwRow([]);r.querySelector('input').value=v;$('#edL').appendChild(r);$('#nwH').value=''}
+  if(t.id==='svH'){const old=cfg().habits;const list=[...$('#edL').querySelectorAll('.r')].map(r=>{const o=old.find(h=>h.id===r.dataset.id);const fr=r.dataset.fr||'d',dw=(r.dataset.dw||'').split(',').filter(x=>x!=='').map(Number);return Object.assign({id:r.dataset.id,n:r.querySelector('input').value.trim()||'Hábito',auto:o?o.auto:'',fr:(fr==='x'&&!dw.length)?'d':fr},fr==='x'&&dw.length?{dw}:{})});setCfg(c=>{c.habits=list});closeSheet();render()}
 });
 
 render();
