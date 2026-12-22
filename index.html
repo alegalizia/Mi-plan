@@ -737,7 +737,8 @@ function vHab(){
   const done=past.reduce((a,k)=>a+DH(k).filter(h=>hDone(k,h)).length,0)+mp_.reduce((a,mk)=>a+W_.filter(h=>wDone(mk,h)).length,0),poss=past.reduce((a,k)=>a+DH(k).length,0)+mp_.length*W_.length;
   const mp=poss?done/poss:0;
   let streak=0;{let d=new Date();if(dayPct(K(d))<.8)d=add(d,-1);while(dayPct(K(d))>=.8&&streak<400){streak++;d=add(d,-1)}}
-  const per=H.map(h=>{const pk=past.filter(k=>onDay(h,k));const c=pk.filter(k=>hDone(k,h)).length;return{h,p:pk.length?c/pk.length:0}}).concat(W_.map(h=>({h,p:mp_.length?mp_.filter(mk=>wDone(mk,h)).length/mp_.length:0}))).sort((a,b)=>b.p-a.p);
+  const per=H.map(h=>{const pk=past.filter(k=>onDay(h,k));const c=pk.filter(k=>hDone(k,h)).length;return{h,c,t:pk.length,u:'días',p:pk.length?c/pk.length:0}}).concat(W_.map(h=>{const c=mp_.filter(mk=>wDone(mk,h)).length;return{h,c,t:mp_.length,u:'semanas',p:mp_.length?c/mp_.length:0}})).sort((a,b)=>b.p-a.p||b.t-a.t);
+  const pv=per.filter(o=>o.t>0),best=pv[0],worst=pv.length>1?pv.slice().sort((a,b)=>a.p-b.p||b.t-a.t)[0]:null;
   const wks=[];for(let i=0;i<nd;i+=7){const sl=past.filter(k=>{const dd=P(k).getDate();return dd>i&&dd<=i+7});wks.push(sl.length?sl.reduce((a,k)=>a+dayPct(k),0)/sl.length:null)}
   const col=p=>p>=.8?'var(--ok)':p>=.5?'var(--g)':'var(--push)';
   return `
@@ -761,6 +762,10 @@ function vHab(){
   <tbody>${W_.map(h=>`<tr><td class="nm"><span style="display:flex;gap:6px;align-items:center"><svg class="hi" viewBox="0 0 24 24" style="width:16px;height:16px">${icon(h.n)}</svg>${esc(h.n)}</span></td>${mons.map(mk=>{const on=wDone(mk,h);return `<td class="c ${mk>tk?'f':''} ${mk===tmk?'t':''}" style="width:62px"><button data-h="${esc(h.id)}" data-k="${mk===tmk?tk:mk}" class="${on?'on':''}" style="width:40px" aria-label="${esc(h.n)} semana ${mk}"></button></td>`}).join('')}</tr>`).join('')}</tbody></table></div>`:''}
   <div class="sec"><h3>${ih('chart')}Progreso semanal</h3></div>
   <section class="card"><div class="wk">${wks.map((p,i)=>`<div><em>${p==null?'–':Math.round(p*100)+'%'}</em><span class="b" style="height:${p==null?4:Math.max(6,p*90)}px;background:${p==null?'var(--line)':col(p)}"></span>S${i+1}</div>`).join('')}</div><div class="sm mute" style="margin-top:8px">Media de los hábitos diarios.</div></section>
+  ${best&&worst&&best.p!==worst.p?`<section class="card" style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+   <div style="display:grid;gap:6px;align-content:start"><span class="sm mute">🏆 Mejor hábito</span><b style="font-size:17px;line-height:1.25">${esc(best.h.n)}</b><span style="font-size:26px;font-weight:700;color:var(--ok)">${Math.round(best.p*100)}%</span><span class="sm mute">${best.c} de ${best.t} ${best.u}</span></div>
+   <div style="display:grid;gap:6px;align-content:start;border-left:1px solid var(--line);padding-left:12px"><span class="sm mute">⚠️ Peor hábito</span><b style="font-size:17px;line-height:1.25">${esc(worst.h.n)}</b><span style="font-size:26px;font-weight:700;color:#C72A2B">${Math.round(worst.p*100)}%</span><span class="sm mute">${worst.c} de ${worst.t} ${worst.u}</span></div>
+  </section>`:pv.length?`<section class="card"><span class="mute">${pv.every(o=>o.p===1)?'¡Todos tus hábitos van al 100 % este mes!':'Aún no hay diferencias entre hábitos este mes.'}</span></section>`:''}
   <div class="sec"><h3>${ih('chart')}Cumplimiento por hábito</h3></div>
   <section class="card hb">${per.map(o=>`<div class="hbr"><div>${esc(o.h.n)}<div class="trk"><i style="width:${o.p*100}%;background:${col(o.p)}"></i></div></div><b style="text-align:right">${Math.round(o.p*100)}%</b></div>`).join('')}</section>`;
 }
